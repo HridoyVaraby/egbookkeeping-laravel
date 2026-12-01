@@ -1,6 +1,6 @@
 <x-layouts.app 
-    title="Benefits of Our Bookkeeping Services"
-    description="Discover how EG Bookkeeping LLC saves you time and cuts costs with our dedicated financial services."
+    title="Benefits of Outsourced Bookkeeping"
+    description="Save time, organise financial records and improve cash flow visibility with professional outsourced bookkeeping and cloud accounting support."
 >
     {{-- Page Hero --}}
     @php
