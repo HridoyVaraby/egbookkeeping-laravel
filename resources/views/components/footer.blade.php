@@ -17,9 +17,17 @@
                         height="48"
                     />
                 </a>
-                <p class="mt-6 text-sm leading-7 text-slate-300">
-                    At EG Bookkeeping LLC, we specialize in precise and reliable bookkeeping services tailored to your business needs. With years of expertise, we ensure your financials are accurate, compliant, and stress-free.
-                </p>
+                <div class="mt-6 space-y-4 text-sm leading-7 text-slate-300">
+                    <p>
+                        EG Bookkeeping LLC provides reliable remote bookkeeping and outsourced accounting services for UK sole traders, landlords, US real estate investors, law firms and small businesses.
+                    </p>
+                    <p>
+                        With over 20 years of accounting and finance experience, we help clients maintain accurate financial records, improve financial visibility and simplify bookkeeping through professional expertise and cloud accounting technology.
+                    </p>
+                    <p class="font-semibold text-white">
+                        Clean Books. Clear Numbers. Better Business Decisions.
+                    </p>
+                </div>
                 
                 <div class="mt-6">
                     <a href="{{ url('/about') }}" class="inline-flex items-center text-sm font-semibold text-[#EBA927] transition-colors hover:text-[#f0b63c]">
@@ -29,14 +37,26 @@
                 </div>
             </div>
 
-            <!-- Useful Links -->
+            <!-- Who We Serve -->
             <div class="animate-on-scroll delay-200">
+                <h3 class="mb-6 text-lg font-bold text-white">Who We Serve</h3>
+                <ul class="space-y-3">
+                    <li><a href="{{ route('industries') }}#sole-traders" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">UK Sole Traders</a></li>
+                    <li><a href="{{ route('industries') }}#landlords" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">UK Landlords &amp; Property Investors</a></li>
+                    <li><a href="{{ route('industries') }}#real-estate" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">US Real Estate Investors</a></li>
+                    <li><a href="{{ route('industries') }}#law-firms" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">US Law Firms &amp; Solo Practitioners</a></li>
+                </ul>
+            </div>
+
+            <!-- Useful Links & Important Links -->
+            <div class="animate-on-scroll delay-300">
                 <h3 class="mb-6 text-lg font-bold text-white">Useful Links</h3>
                 <ul class="space-y-3">
-                    <li><a href="{{ url('/') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Home</a></li>
-                    <li><a href="{{ url('/services') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Services</a></li>
+                    <li><a href="{{ route('services') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Services</a></li>
                     <li><a href="{{ route('how-it-works') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">How It Works</a></li>
-                    <li><a href="{{ url('/blog') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Tools and Tips</a></li>
+                    <li><a href="{{ route('pricing') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Pricing</a></li>
+                    <li><a href="{{ route('blog.index') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Tools and Tips</a></li>
+                    <li><a href="{{ route('contact') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Contact Us</a></li>
                     <li>
                         <a 
                             href="https://docs.google.com/document/d/1TmDEIk_PToY1pNmcXMWvgFd5tDUI0BoI/edit?pli=1&tab=t.0" 
@@ -48,22 +68,19 @@
                         </a>
                     </li>
                 </ul>
-            </div>
 
-            <!-- Important Links -->
-            <div class="animate-on-scroll delay-300">
-                <h3 class="mb-6 text-lg font-bold text-white">Important Links</h3>
+                <h3 class="mt-8 mb-4 text-lg font-bold text-white">Important Links</h3>
                 <ul class="space-y-3">
                     <li><a href="{{ route('legal.privacy') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Privacy Policy</a></li>
                     <li><a href="{{ route('legal.cookies') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Cookie Policy</a></li>
-                    <li><a href="{{ route('legal.terms') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Terms & Conditions</a></li>
-                    <li><a href="{{ route('legal.refund') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Cancellation & Refund Policy</a></li>
+                    <li><a href="{{ route('legal.terms') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Terms &amp; Conditions</a></li>
+                    <li><a href="{{ route('legal.refund') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Cancellation &amp; Refund Policy</a></li>
                 </ul>
             </div>
 
             <!-- Address/Contact -->
             <div class="animate-on-scroll delay-400">
-                <h3 class="mb-6 text-lg font-bold text-white">Address</h3>
+                <h3 class="mb-6 text-lg font-bold text-white">Contact Us</h3>
                 <div class="space-y-4">
                     <p class="text-sm leading-relaxed text-slate-300">
                         1209 MOUNTAIN ROAD PL NE, STE R,<br />
@@ -75,10 +92,6 @@
                             <i data-lucide="mail" class="h-4 w-4"></i>
                             reaz@egbookkeeping.com
                         </a>
-                        <a href="mailto:support@egbookkeeping.com" class="flex items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white">
-                            <i data-lucide="mail" class="h-4 w-4"></i>
-                            support@egbookkeeping.com
-                        </a>
                     </div>
 
                     <div class="space-y-2">
@@ -86,11 +99,15 @@
                             <i data-lucide="phone" class="h-4 w-4 text-[#FF6B35]"></i>
                             +1 505 523 2471
                         </a>
-                        <a href="https://wa.me/8801973301465" class="flex items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white">
+                        <a href="https://wa.me/8801973301465" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white">
                             <i data-lucide="message-circle" class="h-4 w-4 text-[#25D366]"></i>
-                            +88 01973 301465
+                            +880 197 330 1465
                         </a>
                     </div>
+
+                    <p class="text-sm font-medium text-[#EBA927]">
+                        Serving UK &amp; USA Remotely
+                    </p>
 
                     <!-- Social Icons -->
                     <div class="flex gap-3 mt-4">
