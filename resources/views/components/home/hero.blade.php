@@ -8,34 +8,41 @@
             <div class="relative space-y-6">
                 <!-- Small Orange Label -->
                 <div class="inline-block animate-on-scroll">
-                    <span class="inline-flex items-center rounded-full border border-[#FFD9C9] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-eg-accent shadow-sm">EG Bookkeeping Services</span>
+                    <span class="inline-flex items-center rounded-full border border-[#FFD9C9] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-eg-accent shadow-sm">CLEAN BOOKS. CLEAR NUMBERS. BETTER BUSINESS DECISIONS.</span>
                 </div>
 
                 <!-- Main Headline -->
                 <h1 class="text-4xl lg:text-5xl font-bold text-eg-heading leading-tight font-display animate-on-scroll delay-100">
-                    Financial clarity for law firms, real estate teams, and growing businesses.
+                    Professional Bookkeeping Services for UK &amp; US Businesses
                 </h1>
 
                 <!-- Subhead Paragraph -->
                 <p class="max-w-2xl text-base font-bold leading-relaxed text-eg-subheading animate-on-scroll delay-200 md:text-lg">
-                    Expert Bookkeeping, Payroll, Tax Prep & Fractional CFO Services Tailored for Individual, C Corps, S Corps, Partnerships, Small Business, Law Firms & Real Estate Investors.
+                    Specialised bookkeeping for UK Sole Traders &amp; Landlords, US Real Estate Investors, Law Firms &amp; Solo Practitioners.
                 </p>
 
                 <!-- Body Paragraph -->
-                <p class="max-w-2xl text-eg-body leading-8 animate-on-scroll delay-300">
-                    At EG Bookkeeping LLC, we simplify your finances with expert care. As certified QuickBooks and Xero ProAdvisors, we offer reliable services—so you can focus on your business while we handle the numbers. Partner with us to manage your finances and better financial decisions—reach out today.
-                </p>
+                <div class="max-w-2xl space-y-3 text-eg-body leading-8 animate-on-scroll delay-300">
+                    <p>
+                        With 20+ years of accounting and finance experience, EG Bookkeeping LLC provides reliable remote bookkeeping, Making Tax Digital (MTD) support, rental property accounting, legal bookkeeping and outsourced accounting services.
+                    </p>
+                    <p>
+                        We help you maintain accurate financial records, improve cash flow visibility and make informed business decisions while you focus on growing your business.
+                    </p>
+                </div>
 
                 <!-- CTA Button -->
                 <div class="flex flex-col gap-4 pt-2 animate-on-scroll delay-400 sm:flex-row sm:items-center">
                     <x-ui.button 
-                        href="{{ url('/contact') }}" 
+                        href="https://calendly.com/md-reazul-haque/30min"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         size="lg"
                         class="rounded-xl bg-eg-button px-8 py-3 text-base font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-eg-primary hover:shadow-lg focus:ring-2 focus:ring-offset-2 focus:ring-eg-primary"
                     >
-                        Let's Get Started
+                        Book a Free Consultation
                     </x-ui.button>
-                    <a href="https://calendly.com/md-reazul-haque/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-8 py-3 text-base font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-1 hover:border-[#EBA927] hover:text-[#163253]">Book a Discovery Call</a>
+                    <a href="{{ url('/services') }}" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-8 py-3 text-base font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-1 hover:border-[#EBA927] hover:text-[#163253]">Explore Our Services</a>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-6 text-sm text-eg-subheading animate-on-scroll delay-400">
@@ -45,7 +52,7 @@
                     </div>
                     <div class="inline-flex items-center gap-2">
                         <i data-lucide="badge-check" class="h-4 w-4 text-[#1E88E5]"></i>
-                        Certified QuickBooks and Xero ProAdvisors
+                        QuickBooks Online Advanced Certified ProAdvisor &amp; Xero Certified Advisor
                     </div>
                 </div>
             </div>
@@ -68,7 +75,7 @@
                             </div>
                             <div>
                                 <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1E88E5]">Specialized</p>
-                                <p class="mt-1 text-base font-semibold leading-7 text-eg-heading">Legal, real estate, and SMB bookkeeping</p>
+                                <p class="mt-1 text-base font-semibold leading-7 text-eg-heading">UK Sole Traders &amp; Landlords | US Real Estate Investors &amp; Law Firms</p>
                             </div>
                         </div>
 
@@ -78,8 +85,8 @@
                                 <i data-lucide="badge-check" class="h-5 w-5"></i>
                             </div>
                             <div class="mt-6">
-                                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d79517]">Platforms</p>
-                                <p class="mt-2 text-base font-semibold leading-7 text-eg-heading">QuickBooks Online and Xero experts</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d79517]">Credentials</p>
+                                <p class="mt-2 text-base font-semibold leading-7 text-eg-heading">QuickBooks Online Advanced Certified ProAdvisor &amp; Xero Certified Advisor</p>
                             </div>
                         </div>
 
@@ -89,8 +96,8 @@
                                 <i data-lucide="clock-3" class="h-5 w-5"></i>
                             </div>
                             <div class="mt-6">
-                                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1E88E5]">Delivery</p>
-                                <p class="mt-2 text-base font-semibold leading-7 text-eg-heading">Timely reports and clear communication</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1E88E5]">20+ Years</p>
+                                <p class="mt-2 text-base font-semibold leading-7 text-eg-heading">Accounting &amp; finance experience with timely reporting</p>
                             </div>
                         </div>
                     </div>

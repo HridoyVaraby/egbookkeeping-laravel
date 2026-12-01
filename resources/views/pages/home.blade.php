@@ -1,21 +1,24 @@
 <x-layouts.app 
-    title="Professional Bookkeeping Services for Law Firms & Small Businesses"
-    description="EG Bookkeeping LLC offers expert, cloud-based bookkeeping and financial management tailored for Law Firms, Real Estate professionals, and Small Businesses. Accurate. Reliable. Professional."
+    title="UK & US Bookkeeping Services"
+    description="Expert bookkeeping for UK sole traders, landlords, US real estate investors and law firms. QuickBooks, Xero, MTD support and financial reporting."
 >
     {{-- Home Page Hero Section --}}
     <x-home.hero />
 
+    {{-- Who We Serve / Industries Specialization Section --}}
+    <x-home.industries />
+
     {{-- Services Section --}}
     <x-home.services />
 
-    {{-- Accounting Platforms Section --}}
-    <x-home.platforms />
-
-    {{-- Industries Specialization Section --}}
-    <x-home.industries />
+    {{-- Making Tax Digital Promotional Banner --}}
+    <x-home.mtd-banner />
 
     {{-- Why Choose Us Section --}}
     <x-home.why-us />
+
+    {{-- Accounting Platforms Section --}}
+    <x-home.platforms />
 
     {{-- Benefits Section --}}
     <x-home.benefits />

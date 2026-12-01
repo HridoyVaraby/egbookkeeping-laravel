@@ -1,36 +1,44 @@
 @php
     $faqs = [
         [
-            'question' => 'What services does EG Bookkeeping LLC offer?',
-            'answer' => 'EG Bookkeeping LLC provides comprehensive bookkeeping services, including accounts receivable/payable, bank reconciliations, financial reporting, and cloud-based accounting. We specialize in industry-specific bookkeeping for small businesses, law firms (IOLTA compliance), and real estate professionals. Our services include Catch-Up & Clean-Up Bookkeeping, Monthly Bookkeeping, Real Estate & Legal Bookkeeping, Payroll Processing, and U.S. Tax Services.',
+            'question' => 'Who do you provide bookkeeping services for?',
+            'answer' => 'We primarily support UK sole traders, landlords and property investors, US real estate investors, law firms and solo practitioners. We also serve small businesses and startups across various industries.',
         ],
         [
-            'question' => 'Do you offer cloud-based bookkeeping services?',
-            'answer' => 'Yes, we specialize in cloud-based bookkeeping using industry-leading platforms like QuickBooks Online and Xero. This allows you to access your financial data anytime, anywhere, and enables real-time collaboration with our team.',
+            'question' => 'Do you provide Making Tax Digital support in the UK?',
+            'answer' => 'Yes. We provide digital bookkeeping, income and expense tracking, reconciliations and quarterly reporting preparation to support eligible sole traders and landlords.',
         ],
         [
-            'question' => 'What industries do you serve?',
-            'answer' => 'We serve a wide range of industries including small businesses, law firms, real estate professionals, e-commerce businesses, healthcare providers, construction companies, and more. Our team has specialized expertise in industry-specific bookkeeping requirements and compliance.',
+            'question' => 'Can you manage bookkeeping for multiple rental properties?',
+            'answer' => 'Yes. We can organise rental income, expenses and financial reporting for individual properties or property portfolios, subject to the agreed service scope.',
         ],
         [
-            'question' => 'Can you help with Legal bookkeeping?',
-            'answer' => 'Absolutely! We specialize in legal bookkeeping and understand the unique requirements of law firms, including IOLTA (Interest on Lawyers Trust Accounts) compliance, trust accounting, three-way reconciliation, and legal-specific financial reporting.',
+            'question' => 'Do you provide specialised bookkeeping for US law firms?',
+            'answer' => "Yes. Our services include legal bookkeeping, operating account management, client retainer tracking and IOLTA reconciliation support based on your firm's requirements.",
         ],
         [
-            'question' => 'How do you ensure the security of my financial data?',
-            'answer' => 'We take data security very seriously. We use encrypted cloud-based platforms, secure file transfer protocols, multi-factor authentication, and follow industry best practices for data protection.',
+            'question' => 'Can you clean up my previous bookkeeping records?',
+            'answer' => 'Yes. We offer catch-up and cleanup bookkeeping to help bring outdated, incomplete or unreconciled records up to date.',
         ],
         [
-            'question' => 'What are your pricing plans?',
-            'answer' => 'Our pricing is flexible and tailored to your specific needs. We offer customized packages based on the scope of work, transaction volume, and complexity of your bookkeeping requirements. Contact us for a free consultation to discuss pricing that fits your budget.',
+            'question' => 'Which accounting software do you use?',
+            'answer' => 'We primarily work with QuickBooks Online and Xero. We also support other accounting, legal and property management platforms depending on client requirements.',
         ],
         [
-            'question' => 'Do you offer payroll & tax services?',
-            'answer' => 'Yes, we offer comprehensive payroll processing services and can assist with tax preparation and filing. Our team ensures accurate payroll calculations, timely tax deposits, and compliance with federal and state regulations.',
+            'question' => 'Can you work with my existing accountant or CPA?',
+            'answer' => 'Yes. We can coordinate with your existing accountant, CPA or authorised tax agent to provide organised bookkeeping records and financial reports.',
         ],
         [
-            'question' => 'Can you work with my existing accounting software?',
-            'answer' => 'Yes! We are certified ProAdvisors for QuickBooks Online and Xero, and we can work with most popular accounting software platforms. If you\'re using a different system, we can discuss integration options or help you transition to a more suitable platform.',
+            'question' => 'How much do your bookkeeping services cost?',
+            'answer' => 'Our pricing depends on transaction volume, the number of accounts or properties, record complexity and reporting requirements. Contact us for a free consultation and personalised quotation.',
+        ],
+        [
+            'question' => 'How do you protect my financial information?',
+            'answer' => 'We use agreed secure access methods, appropriate permissions and confidentiality procedures when handling financial records.',
+        ],
+        [
+            'question' => 'How do I get started?',
+            'answer' => 'Book a free consultation or complete our bookkeeping service request form. We will review your requirements and propose a suitable bookkeeping package.',
         ],
     ];
 @endphp

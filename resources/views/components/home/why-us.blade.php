@@ -2,18 +2,38 @@
     $reasons = [
         [
             'icon' => 'award',
-            'title' => 'Expertise You Can Trust',
-            'description' => 'Our team comprises certified professionals in QuickBooks Online and Xero, bringing years of experience to streamline your bookkeeping with precision and accuracy.',
+            'title' => '20+ Years of Accounting & Finance Experience',
+            'description' => 'Extensive professional experience, including senior finance leadership across manufacturing and service industries.',
+        ],
+        [
+            'icon' => 'badge-check',
+            'title' => 'Certified Cloud Accounting Expertise',
+            'description' => 'QuickBooks Online Advanced Certified ProAdvisor, Xero Certified Advisor and Wave ProAdvisor.',
+        ],
+        [
+            'icon' => 'building-2',
+            'title' => 'Industry-Specific Bookkeeping',
+            'description' => 'Specialised services for UK sole traders, landlords, US real estate investors and legal practices.',
+        ],
+        [
+            'icon' => 'dollar-sign',
+            'title' => 'Affordable & Transparent Pricing',
+            'description' => 'Flexible bookkeeping packages tailored to your transaction volume, business size and reporting requirements.',
         ],
         [
             'icon' => 'settings',
-            'title' => 'Tailored Solutions for Your Business',
-            'description' => "We understand that every business is unique. That's why we customize our services to fit your specific needs, ensuring efficiency and satisfaction.",
+            'title' => 'Technology with Human Accountability',
+            'description' => 'Cloud accounting and AI-assisted productivity tools supported by professional human review and verification.',
         ],
         [
-            'icon' => 'headphones',
-            'title' => 'Dedicated Support',
-            'description' => "Our commitment to your success means you'll always have access to timely communication, proactive insights, and exceptional customer service.",
+            'icon' => 'shield-check',
+            'title' => 'Confidentiality & Professional Integrity',
+            'description' => 'Responsible financial data management, clear communication and a commitment to protecting client information.',
+        ],
+        [
+            'icon' => 'file-text',
+            'title' => 'Reliable Financial Reporting',
+            'description' => 'Consistent reconciliations and meaningful financial reports to support informed business decisions.',
         ],
     ];
 @endphp
@@ -23,7 +43,7 @@
         <!-- Header -->
         <div class="text-center mb-12 max-w-3xl mx-auto">
             <h2 class="text-3xl md:text-4xl font-bold mb-2 font-display">
-                Why <span class="text-eg-accent">Choose</span> Us
+                Why Choose <span class="text-eg-accent">EG Bookkeeping LLC?</span>
             </h2>
             <p class="text-[18px] leading-[26px] font-sans text-eg-body">
                 We go beyond numbers to deliver tailored, reliable, and precise bookkeeping 

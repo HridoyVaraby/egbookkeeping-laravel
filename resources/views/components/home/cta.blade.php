@@ -1,8 +1,9 @@
 @props([
     'title' => 'Ready to Simplify Your Bookkeeping?',
-    'description' => 'Let us handle your financial records while you focus on growing your business. Schedule a free consultation today and experience the difference our expert bookkeeping services can make.',
-    'primaryButtonText' => 'Get Your Free Consultation',
+    'description' => 'Whether you are a UK sole trader preparing for Making Tax Digital, a landlord managing rental properties, a US real estate investor or a legal professional, we are here to help. Let us take care of your bookkeeping while you focus on your business.',
+    'primaryButtonText' => 'Book Your Free Consultation Today',
     'primaryButtonLink' => route('contact'),
+    'tagline' => 'Accurate Records | Reliable Support | Financial Clarity',
 ])
 
 <section class="py-16 md:py-24 bg-gray-50">
@@ -21,6 +22,11 @@
                         <p class="text-eg-body text-base md:text-lg max-w-2xl leading-relaxed">
                             {{ $description }}
                         </p>
+                        @if($tagline)
+                            <p class="mt-4 text-sm font-semibold tracking-wide text-eg-heading">
+                                {{ $tagline }}
+                            </p>
+                        @endif
                     </div>
                     
                     <!-- Right button -->
