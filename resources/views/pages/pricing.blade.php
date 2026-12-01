@@ -1,12 +1,35 @@
 <x-layouts.app 
-    title="Pricing"
-    description="Affordable, transparent bookkeeping pricing tailored to your business needs. Explore our flexible packages for monthly bookkeeping, payroll, and tax services."
+    title="Affordable UK & US Bookkeeping Service Pricing"
+    description="Explore affordable bookkeeping packages for UK sole traders, landlords, US real estate investors and law firms. Get a personalised quotation."
 >
     {{-- Page Hero --}}
     @php
         $breadcrumbs = [
             ['label' => 'Home', 'path' => route('home')],
             ['label' => 'Pricing', 'path' => route('pricing')],
+        ];
+
+        $ukPricingPackages = [
+            [
+                'title' => 'Sole Trader Bookkeeping',
+                'description' => 'Income and expense tracking, digital records and routine reconciliations.',
+                'price' => '£49',
+            ],
+            [
+                'title' => 'Landlord Bookkeeping',
+                'description' => 'Rental income, property expenses and property bookkeeping.',
+                'price' => '£59',
+            ],
+            [
+                'title' => 'MTD Bookkeeping Package',
+                'description' => 'Digital bookkeeping and quarterly MTD reporting preparation.',
+                'price' => '£89',
+            ],
+            [
+                'title' => 'Multi-Property Portfolio Bookkeeping',
+                'description' => 'Property-level reporting and more complex rental portfolios.',
+                'price' => '£149',
+            ],
         ];
 
         $pricingData = [
@@ -86,91 +109,165 @@
     @endphp
 
     <x-ui.page-hero 
-        title='Affordable & <span class="text-eg-accent italic">Transparent</span> Pricing'
-        description="Our final cost is always tailored to your specific needs. We're here as your trusted partner, not just a service provider."
+        title='Affordable &amp; <span class="text-eg-accent italic">Transparent</span> Bookkeeping Pricing'
+        description="Flexible bookkeeping packages for UK and US businesses."
         :breadcrumbs="$breadcrumbs"
     />
 
     {{-- Pricing Grid --}}
     <section class="py-16 bg-white">
         <div class="container mx-auto px-4">
-            <div class="text-center mb-12 max-w-4xl mx-auto">
-                <p class="text-eg-body text-base mb-4 leading-relaxed">
-                    The prices below are provided for your reference. Prices are <span class="font-bold text-eg-heading">flexible and negotiable</span>. Our priority is to support your business success.
+            <div class="text-center mb-14 max-w-4xl mx-auto space-y-3">
+                <p class="text-eg-body text-base leading-relaxed">
+                    Our pricing is tailored to your business size, transaction volume, number of bank accounts or properties, bookkeeping complexity and reporting requirements.
+                </p>
+                <p class="text-eg-body text-base leading-relaxed">
+                    Choose from our monthly bookkeeping packages or contact us for a personalised quotation.
+                </p>
+                <p class="text-eg-heading text-base font-semibold leading-relaxed">
+                    We believe in transparent pricing, reliable service and long-term client relationships.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-                @foreach($pricingData as $category)
-                    @php
-                        $cardClasses = $loop->index % 2 == 1 
-                            ? 'border-[#F6E7C6] bg-gradient-to-b from-white to-[#fff9ef]' 
-                            : 'border-[#E7EEF7] bg-gradient-to-b from-white to-[#f8fbff]';
-                    @endphp
-                    <div class="group rounded-[24px] border {{ $cardClasses }} shadow-[0_12px_28px_rgba(15,23,42,0.06)] overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,23,42,0.1)] transition-all duration-300">
-                        {{-- Header --}}
-                        <div class="p-6 text-center border-b border-gray-100">
-                            <h3 class="text-[24px] leading-[26px] font-semibold text-[#1F2937] font-display">{{ $category['title'] }}</h3>
-                        </div>
+            {{-- UK Bookkeeping & MTD Packages (6.2) --}}
+            <div class="mb-20 max-w-7xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-[#1F2937] font-display">
+                        🇬🇧 UK Bookkeeping &amp; MTD Packages
+                    </h2>
+                </div>
 
-                        {{-- Body --}}
-                        <div class="p-8 flex-grow flex flex-col">
-                            @if(isset($category['subtitle']))
-                                <p class="text-[16px] leading-[26px] font-normal text-[#4B5563] mb-6 text-center italic">
-                                    "{{ $category['subtitle'] }}"
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    @foreach($ukPricingPackages as $pkg)
+                        @php
+                            $ukCardClasses = $loop->index % 2 == 1 
+                                ? 'border-[#F6E7C6] bg-gradient-to-b from-white to-[#fff9ef]' 
+                                : 'border-[#E7EEF7] bg-gradient-to-b from-white to-[#f8fbff]';
+                        @endphp
+                        <div class="group rounded-[24px] border {{ $ukCardClasses }} shadow-[0_12px_28px_rgba(15,23,42,0.06)] overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,23,42,0.1)] transition-all duration-300">
+                            {{-- Header --}}
+                            <div class="p-6 text-center border-b border-gray-100">
+                                <h3 class="text-[22px] leading-[28px] font-semibold text-[#1F2937] font-display">{{ $pkg['title'] }}</h3>
+                            </div>
+
+                            {{-- Body --}}
+                            <div class="p-8 flex-grow flex flex-col">
+                                <p class="text-[16px] leading-[26px] font-normal text-[#4B5563] mb-6 text-center">
+                                    {{ $pkg['description'] }}
                                 </p>
-                            @endif
 
-                            @if(isset($category['customOnly']) && $category['customOnly'])
-                                <div class="space-y-4 mb-8">
-                                    <h4 class="text-[18px] leading-[26px] font-semibold text-[#1F2937] mb-2 font-display">{{ $category['customTitle'] }}</h4>
-                                    <p class="text-[16px] leading-[26px] font-normal text-[#4B5563]">{{ $category['customDescription'] }}</p>
-                                    @if(isset($category['contactNote']))
-                                        <p class="text-[16px] leading-[26px] text-[#1F2937] font-semibold">{{ $category['contactNote'] }}</p>
-                                    @endif
+                                <div class="text-center mb-8 mt-auto">
+                                    <span class="block text-sm font-medium text-[#4B5563]">From</span>
+                                    <span class="block text-4xl font-bold text-[#1F2937] font-display my-1">{{ $pkg['price'] }}</span>
+                                    <span class="block text-sm text-[#4B5563]">per month</span>
                                 </div>
-                            @else
-                                <ul class="space-y-4 mb-8">
-                                    @foreach($category['plans'] as $plan)
-                                        <li class="flex items-start gap-3">
-                                            <div class="flex-shrink-0 mt-1">
-                                                <i data-lucide="check-circle-2" class="w-5 h-5 text-eg-accent"></i>
-                                            </div>
-                                            <div>
-                                                <p class="text-[#1F2937] font-semibold text-[16px] leading-[26px]">{{ $plan['name'] }}</p>
-                                                <p class="text-[#4B5563] font-normal text-[14px] leading-[24px]">{{ $plan['description'] }}</p>
-                                            </div>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            @endif
 
-                            @if(isset($category['pricing']))
-                                <div class="mt-auto p-4 bg-gray-50 rounded-lg mb-6 border border-gray-100">
-                                    <p class="text-[#4B5563] font-normal text-[14px] leading-[24px] italic">
-                                        {{ $category['pricing'] }}
-                                    </p>
+                                <div>
+                                    <x-ui.button 
+                                        href="{{ route('contact') }}" 
+                                        variant="primary" 
+                                        class="w-full justify-center"
+                                    >
+                                        Book Now
+                                    </x-ui.button>
                                 </div>
-                            @endif
-
-                            @if(isset($category['customPricing']))
-                                <p class="text-[16px] leading-[26px] text-eg-accent font-semibold mb-6 text-center">
-                                    {{ $category['customPricing'] }}
-                                </p>
-                            @endif
-
-                            <div class="mt-auto">
-                                <x-ui.button 
-                                    href="{{ route('contact') }}" 
-                                    variant="primary" 
-                                    class="w-full justify-center"
-                                >
-                                    {{ $category['buttonText'] }}
-                                </x-ui.button>
                             </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
+
+                <p class="mt-6 text-center text-sm text-[#4B5563] max-w-3xl mx-auto">
+                    Transaction limits, property limits, software fees, applicable taxes and exact deliverables to be confirmed at onboarding.
+                </p>
+            </div>
+
+            {{-- US Bookkeeping Packages (6.3) --}}
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-[#1F2937] font-display">
+                        🇺🇸 US Bookkeeping Packages
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @foreach($pricingData as $category)
+                        @php
+                            $cardClasses = $loop->index % 2 == 1 
+                                ? 'border-[#F6E7C6] bg-gradient-to-b from-white to-[#fff9ef]' 
+                                : 'border-[#E7EEF7] bg-gradient-to-b from-white to-[#f8fbff]';
+                        @endphp
+                        <div class="group rounded-[24px] border {{ $cardClasses }} shadow-[0_12px_28px_rgba(15,23,42,0.06)] overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,23,42,0.1)] transition-all duration-300">
+                            {{-- Header --}}
+                            <div class="p-6 text-center border-b border-gray-100">
+                                <h3 class="text-[24px] leading-[26px] font-semibold text-[#1F2937] font-display">{{ $category['title'] }}</h3>
+                            </div>
+
+                            {{-- Body --}}
+                            <div class="p-8 flex-grow flex flex-col">
+                                @if(isset($category['subtitle']))
+                                    <p class="text-[16px] leading-[26px] font-normal text-[#4B5563] mb-6 text-center italic">
+                                        "{{ $category['subtitle'] }}"
+                                    </p>
+                                @endif
+
+                                @if(isset($category['customOnly']) && $category['customOnly'])
+                                    <div class="space-y-4 mb-8">
+                                        <h4 class="text-[18px] leading-[26px] font-semibold text-[#1F2937] mb-2 font-display">{{ $category['customTitle'] }}</h4>
+                                        <p class="text-[16px] leading-[26px] font-normal text-[#4B5563]">{{ $category['customDescription'] }}</p>
+                                        @if(isset($category['contactNote']))
+                                            <p class="text-[16px] leading-[26px] text-[#1F2937] font-semibold">{{ $category['contactNote'] }}</p>
+                                        @endif
+                                    </div>
+                                @else
+                                    <ul class="space-y-4 mb-8">
+                                        @foreach($category['plans'] as $plan)
+                                            <li class="flex items-start gap-3">
+                                                <div class="flex-shrink-0 mt-1">
+                                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-eg-accent"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="text-[#1F2937] font-semibold text-[16px] leading-[26px]">{{ $plan['name'] }}</p>
+                                                    <p class="text-[#4B5563] font-normal text-[14px] leading-[24px]">{{ $plan['description'] }}</p>
+                                                </div>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+
+                                @if(isset($category['pricing']))
+                                    <div class="mt-auto p-4 bg-gray-50 rounded-lg mb-6 border border-gray-100">
+                                        <p class="text-[#4B5563] font-normal text-[14px] leading-[24px] italic">
+                                            {{ $category['pricing'] }}
+                                        </p>
+                                    </div>
+                                @endif
+
+                                @if(isset($category['customPricing']))
+                                    <p class="text-[16px] leading-[26px] text-eg-accent font-semibold mb-6 text-center">
+                                        {{ $category['customPricing'] }}
+                                    </p>
+                                @endif
+
+                                <div class="mt-auto">
+                                    <x-ui.button 
+                                        href="{{ route('contact') }}" 
+                                        variant="primary" 
+                                        class="w-full justify-center"
+                                    >
+                                        {{ $category['buttonText'] }}
+                                    </x-ui.button>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- Pricing Disclaimer (6.4) --}}
+            <div class="mt-14 max-w-4xl mx-auto p-6 bg-[#F8FAFC] rounded-2xl border border-gray-100 text-center">
+                <p class="text-sm leading-relaxed text-[#4B5563]">
+                    All prices are indicative starting prices. Final fees depend on the agreed scope of work, transaction volume, number of bank accounts or properties, record complexity and reporting requirements. Accounting software subscriptions, additional services and applicable taxes may be charged separately where agreed.
+                </p>
             </div>
         </div>
     </section>
