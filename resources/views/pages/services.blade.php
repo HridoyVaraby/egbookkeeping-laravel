@@ -201,63 +201,70 @@
         </div>
     </section>
 
-    {{-- Service Sections --}}
-    @foreach($serviceSections as $service)
-        <section id="{{ $service['id'] }}" class="py-16 md:py-20 bg-white scroll-mt-20">
-            <div class="container mx-auto px-4">
-                <div class="max-w-5xl mx-auto bg-white rounded-xl p-8 md:p-12 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-gray-100 animate-on-scroll">
-                    <div class="flex flex-col md:flex-row md:items-center gap-6 mb-6">
-                        <div class="w-[90px] h-[90px] rounded-full border border-[#FFE4DC] bg-white flex items-center justify-center shadow-sm shrink-0">
-                            <div class="w-[72px] h-[72px] bg-eg-primary rounded-full flex items-center justify-center">
-                                <img src="{{ $service['icon'] }}" alt="{{ $service['title'] }} service icon" class="w-11 h-11 object-contain" loading="lazy" width="44" height="44" />
+    {{-- Service Cards Grid --}}
+    <section class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                @foreach($serviceSections as $service)
+                    <article
+                        id="{{ $service['id'] }}"
+                        class="scroll-mt-24 flex flex-col h-full bg-white rounded-2xl p-8 md:p-10 shadow-[0_12px_28px_rgba(15,23,42,0.06)] border border-gray-100 hover:shadow-[0_18px_36px_rgba(15,23,42,0.1)] transition-all duration-300 animate-on-scroll"
+                    >
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
+                            <div class="w-[82px] h-[82px] rounded-full border border-[#FFE4DC] bg-white flex items-center justify-center shadow-sm shrink-0">
+                                <div class="w-[64px] h-[64px] bg-eg-primary rounded-full flex items-center justify-center">
+                                    <img src="{{ $service['icon'] }}" alt="{{ $service['title'] }} service icon" class="w-10 h-10 object-contain" loading="lazy" width="40" height="40" />
+                                </div>
+                            </div>
+                            <h2 class="text-2xl font-bold text-[#1F2937] font-display leading-snug">
+                                {{ $service['title'] }}
+                            </h2>
+                        </div>
+
+                        <div class="space-y-3 mb-6 text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
+                            @foreach($service['intro'] as $paragraph)
+                                <p>{{ $paragraph }}</p>
+                            @endforeach
+                        </div>
+
+                        <div class="mb-8">
+                            <p class="text-[16px] leading-[26px] font-semibold font-sans text-[#1F2937] mb-4">
+                                {{ $service['listHeading'] }}
+                            </p>
+                            <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                                @foreach($service['items'] as $item)
+                                    <li class="flex items-start text-[15px] leading-[24px] font-normal font-sans text-[#4B5563]">
+                                        <div class="bg-[#71B55E] rounded-sm w-[18px] h-[18px] flex items-center justify-center shrink-0 mr-3 mt-[3px]">
+                                            <i data-lucide="check" class="w-3 h-3 text-white" stroke-width="3"></i>
+                                        </div>
+                                        <span>{{ $item }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+
+                        <div class="mt-auto pt-6 border-t border-gray-100 space-y-5">
+                            <p class="text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
+                                {{ $service['closing'] }}
+                            </p>
+
+                            <div>
+                                <x-ui.button
+                                    href="{{ $calendlyUrl }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    size="lg"
+                                    class="bg-eg-button hover:bg-eg-primary text-white font-semibold whitespace-normal text-center h-auto py-3 px-6"
+                                >
+                                    {{ $service['ctaText'] }}
+                                </x-ui.button>
                             </div>
                         </div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-[#1F2937] font-display">
-                            {{ $service['title'] }}
-                        </h2>
-                    </div>
-
-                    <div class="space-y-4 mb-8 text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
-                        @foreach($service['intro'] as $paragraph)
-                            <p>{{ $paragraph }}</p>
-                        @endforeach
-                    </div>
-
-                    <div class="mb-8">
-                        <p class="text-[16px] leading-[26px] font-semibold font-sans text-[#1F2937] mb-4">
-                            {{ $service['listHeading'] }}
-                        </p>
-                        <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3">
-                            @foreach($service['items'] as $item)
-                                <li class="flex items-start text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
-                                    <div class="bg-[#71B55E] rounded-sm w-[18px] h-[18px] flex items-center justify-center shrink-0 mr-3 mt-[4px]">
-                                        <i data-lucide="check" class="w-3 h-3 text-white" stroke-width="3"></i>
-                                    </div>
-                                    <span>{{ $item }}</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-
-                    <p class="text-[16px] leading-[26px] font-normal font-sans text-[#4B5563] mb-6">
-                        {{ $service['closing'] }}
-                    </p>
-
-                    <div>
-                        <x-ui.button
-                            href="{{ $calendlyUrl }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            size="lg"
-                            class="bg-eg-button hover:bg-eg-primary text-white font-semibold"
-                        >
-                            {{ $service['ctaText'] }}
-                        </x-ui.button>
-                    </div>
-                </div>
+                    </article>
+                @endforeach
             </div>
-        </section>
-    @endforeach
+        </div>
+    </section>
 
     {{-- CTA --}}
     <x-home.cta />

@@ -37,6 +37,13 @@
                     {{ $description }}
                 </p>
             @endif
+
+            {{-- Optional Action Slot --}}
+            @if(isset($slot) && $slot->isNotEmpty())
+                <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
+                    {{ $slot }}
+                </div>
+            @endif
         </div>
     </div>
 </section>

@@ -4,9 +4,9 @@
     <div class="absolute -right-24 bottom-8 h-64 w-64 rounded-full bg-[#EBA927]/10 blur-3xl"></div>
 
     <div class="container relative mx-auto px-4 py-14 md:py-16">
-        <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_1fr_0.9fr_1.2fr] lg:gap-8 xl:gap-10">
             <!-- Brand & Description -->
-            <div class="lg:col-span-1 animate-on-scroll delay-100">
+            <div class="animate-on-scroll delay-100">
                 <a href="{{ url('/') }}" class="inline-block">
                     <img 
                         src="{{ asset('logo.svg') }}" 
@@ -17,19 +17,16 @@
                         height="48"
                     />
                 </a>
-                <div class="mt-6 space-y-4 text-sm leading-7 text-slate-300">
+                <div class="mt-5 space-y-3 text-sm leading-6 text-slate-300">
                     <p>
-                        EG Bookkeeping LLC provides reliable remote bookkeeping and outsourced accounting services for UK sole traders, landlords, US real estate investors, law firms and small businesses.
-                    </p>
-                    <p>
-                        With over 20 years of accounting and finance experience, we help clients maintain accurate financial records, improve financial visibility and simplify bookkeeping through professional expertise and cloud accounting technology.
+                        Reliable remote bookkeeping and outsourced accounting with 20+ years of experience for UK &amp; US businesses.
                     </p>
                     <p class="font-semibold text-white">
                         Clean Books. Clear Numbers. Better Business Decisions.
                     </p>
                 </div>
                 
-                <div class="mt-6">
+                <div class="mt-5">
                     <a href="{{ url('/about') }}" class="inline-flex items-center text-sm font-semibold text-[#EBA927] transition-colors hover:text-[#f0b63c]">
                         Learn more
                         <span class="ml-2">→</span>
@@ -48,7 +45,7 @@
                 </ul>
             </div>
 
-            <!-- Useful Links & Important Links -->
+            <!-- Useful Links -->
             <div class="animate-on-scroll delay-300">
                 <h3 class="mb-6 text-lg font-bold text-white">Useful Links</h3>
                 <ul class="space-y-3">
@@ -62,14 +59,17 @@
                             href="https://docs.google.com/document/d/1TmDEIk_PToY1pNmcXMWvgFd5tDUI0BoI/edit?pli=1&tab=t.0" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            class="text-sm text-slate-300 transition-colors hover:text-white"
+                            class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white"
                         >
                             Bookkeeping/Accounting Agreement
                         </a>
                     </li>
                 </ul>
+            </div>
 
-                <h3 class="mt-8 mb-4 text-lg font-bold text-white">Important Links</h3>
+            <!-- Important Links -->
+            <div class="animate-on-scroll delay-400">
+                <h3 class="mb-6 text-lg font-bold text-white">Important Links</h3>
                 <ul class="space-y-3">
                     <li><a href="{{ route('legal.privacy') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Privacy Policy</a></li>
                     <li><a href="{{ route('legal.cookies') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Cookie Policy</a></li>
@@ -79,7 +79,7 @@
             </div>
 
             <!-- Address/Contact -->
-            <div class="animate-on-scroll delay-400">
+            <div class="animate-on-scroll delay-500">
                 <h3 class="mb-6 text-lg font-bold text-white">Contact Us</h3>
                 <div class="space-y-4">
                     <p class="text-sm leading-relaxed text-slate-300">

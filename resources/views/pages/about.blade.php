@@ -43,7 +43,7 @@
     {{-- About Hero (5.1) --}}
     <section class="bg-white py-16">
         <div class="container mx-auto px-4">
-            <div class="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <!-- Left Side - Text Content -->
                 <div class="space-y-4">
                     <h2 class="text-3xl md:text-4xl font-bold text-eg-heading mb-6 leading-tight font-display">
@@ -94,7 +94,7 @@
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8">
                 {{-- Our Vision --}}
                 <div class="group p-8 rounded-[24px] border border-[#F6E7C6] bg-gradient-to-b from-white to-[#fff9ef] shadow-[0_12px_28px_rgba(15,23,42,0.06)] hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,23,42,0.1)] transition-all duration-300">
                     <h3 class="text-2xl font-bold text-eg-accent mb-4 font-display">
@@ -131,7 +131,7 @@
             </div>
 
             {{-- Certificates Grid --}}
-            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
                 @foreach($certificates as $cert)
                     <div class="border-2 border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-white group p-4">
                         <div class="aspect-[4/3] overflow-hidden rounded-lg bg-gray-50 flex items-center justify-center p-2">
@@ -167,7 +167,7 @@
             <div class="absolute bottom-0 left-0 w-96 h-96 bg-eg-accent rounded-full blur-3xl"></div>
         </div>
 
-        <div class="relative z-10 max-w-6xl mx-auto container px-4">
+        <div class="relative z-10 container mx-auto px-4">
             <div class="grid lg:grid-cols-[400px,1fr] gap-12 items-start">
                 {{-- Left Side - Founder Image Card --}}
                 <div class="order-2 lg:order-1">

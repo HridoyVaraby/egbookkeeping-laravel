@@ -136,64 +136,71 @@
         </div>
     </section>
 
-    {{-- Industry Sections --}}
-    @foreach($industries as $industry)
-        <section id="{{ $industry['id'] }}" class="py-16 md:py-20 bg-white scroll-mt-20">
-            <div class="container mx-auto px-4">
-                <div class="max-w-5xl mx-auto bg-white rounded-xl p-8 md:p-12 shadow-sm border border-gray-100 animate-on-scroll">
-                    <div class="flex flex-col md:flex-row md:items-center gap-6 mb-6">
-                        <div class="w-20 h-20 rounded-full border-2 border-eg-accent bg-white overflow-hidden flex items-center justify-center shrink-0">
-                            <img src="{{ $industry['image'] }}" alt="{{ $industry['imageAlt'] }}" class="w-full h-full object-cover" loading="lazy" width="80" height="80" />
+    {{-- Industry Cards Grid --}}
+    <section class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                @foreach($industries as $industry)
+                    <article
+                        id="{{ $industry['id'] }}"
+                        class="scroll-mt-24 flex flex-col h-full bg-white rounded-2xl p-8 md:p-10 shadow-[0_12px_28px_rgba(15,23,42,0.06)] border border-gray-100 hover:shadow-[0_18px_36px_rgba(15,23,42,0.1)] transition-all duration-300 animate-on-scroll"
+                    >
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
+                            <div class="w-20 h-20 rounded-full border-2 border-eg-accent bg-white overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="{{ $industry['image'] }}" alt="{{ $industry['imageAlt'] }}" class="w-full h-full object-cover" loading="lazy" width="80" height="80" />
+                            </div>
+                            <div>
+                                <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-eg-accent mb-1.5">Industry {{ $industry['number'] }}</span>
+                                <h2 class="text-2xl font-bold text-[#1F2937] font-display leading-snug">
+                                    {{ $industry['title'] }}
+                                </h2>
+                            </div>
                         </div>
-                        <div>
-                            <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-eg-accent mb-2">Industry {{ $industry['number'] }}</span>
-                            <h2 class="text-2xl md:text-3xl font-bold text-[#1F2937] font-display">
-                                {{ $industry['title'] }}
-                            </h2>
-                        </div>
-                    </div>
 
-                    <div class="space-y-4 mb-8 text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
-                        @foreach($industry['intro'] as $paragraph)
-                            <p>{{ $paragraph }}</p>
-                        @endforeach
-                    </div>
-
-                    <div class="mb-8">
-                        <p class="text-[16px] leading-[26px] font-semibold font-sans text-[#1F2937] mb-4">
-                            How We Help
-                        </p>
-                        <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3">
-                            @foreach($industry['items'] as $item)
-                                <li class="flex items-start text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
-                                    <div class="bg-[#71B55E] rounded-sm w-[18px] h-[18px] flex items-center justify-center shrink-0 mr-3 mt-[4px]">
-                                        <i data-lucide="check" class="w-3 h-3 text-white" stroke-width="3"></i>
-                                    </div>
-                                    <span>{{ $item }}</span>
-                                </li>
+                        <div class="space-y-3 mb-6 text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
+                            @foreach($industry['intro'] as $paragraph)
+                                <p>{{ $paragraph }}</p>
                             @endforeach
-                        </ul>
-                    </div>
+                        </div>
 
-                    <p class="text-[16px] leading-[26px] font-normal font-sans text-[#4B5563] mb-6">
-                        {{ $industry['closing'] }}
-                    </p>
+                        <div class="mb-8">
+                            <p class="text-[16px] leading-[26px] font-semibold font-sans text-[#1F2937] mb-4">
+                                How We Help
+                            </p>
+                            <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                                @foreach($industry['items'] as $item)
+                                    <li class="flex items-start text-[15px] leading-[24px] font-normal font-sans text-[#4B5563]">
+                                        <div class="bg-[#71B55E] rounded-sm w-[18px] h-[18px] flex items-center justify-center shrink-0 mr-3 mt-[3px]">
+                                            <i data-lucide="check" class="w-3 h-3 text-white" stroke-width="3"></i>
+                                        </div>
+                                        <span>{{ $item }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
 
-                    <div>
-                        <x-ui.button
-                            href="{{ $calendlyUrl }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            size="lg"
-                            class="bg-eg-button hover:bg-eg-primary text-white font-semibold"
-                        >
-                            {{ $industry['ctaText'] }}
-                        </x-ui.button>
-                    </div>
-                </div>
+                        <div class="mt-auto pt-6 border-t border-gray-100 space-y-5">
+                            <p class="text-[16px] leading-[26px] font-normal font-sans text-[#4B5563]">
+                                {{ $industry['closing'] }}
+                            </p>
+
+                            <div>
+                                <x-ui.button
+                                    href="{{ $calendlyUrl }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    size="lg"
+                                    class="bg-eg-button hover:bg-eg-primary text-white font-semibold whitespace-normal text-center h-auto py-3 px-6"
+                                >
+                                    {{ $industry['ctaText'] }}
+                                </x-ui.button>
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
             </div>
-        </section>
-    @endforeach
+        </div>
+    </section>
 
     {{-- Additional Customers --}}
     <section class="py-12 md:py-16 bg-white">

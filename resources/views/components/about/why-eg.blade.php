@@ -46,7 +46,7 @@
         </div>
 
         {{-- Reasons Grid --}}
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($reasons as $reason)
                 <div class="group bg-white rounded-xl p-8 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-gray-100 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:-translate-y-2 animate-on-scroll delay-{{ ($loop->index % 6 + 1) * 100 }}">
                     <!-- Icon -->

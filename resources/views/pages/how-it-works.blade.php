@@ -160,42 +160,11 @@
     </section>
 
     {{-- CTA Section --}}
-    <section class="py-16 md:py-24 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <div class="mx-auto max-w-5xl">
-                <div class="relative bg-white rounded-lg shadow-lg overflow-hidden">
-                    <!-- Yellow left border -->
-                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#FFD700]"></div>
-                    
-                    <div class="flex flex-col md:flex-row items-center justify-between gap-8 p-8 md:p-12 pl-10 md:pl-16">
-                        <!-- Left content -->
-                        <div class="flex-1 text-left">
-                            <h2 class="text-3xl md:text-4xl font-bold text-eg-heading mb-4 font-display">
-                                Start Your <span class="text-[#FF6B35]">Bookkeeping</span> Journey With a Free Consultation.
-                            </h2>
-                            <p class="text-eg-body text-base md:text-lg max-w-2xl leading-relaxed">
-                                Whether you are a UK sole trader preparing for Making Tax Digital, a landlord managing rental properties, a US real estate investor or a legal professional, we are here to help.
-                            </p>
-                            <p class="mt-4 text-sm font-semibold tracking-wide text-eg-heading">
-                                Accurate Records | Reliable Support | Financial Clarity
-                            </p>
-                        </div>
-                        
-                        <!-- Right button -->
-                        <div class="flex-shrink-0">
-                            <x-ui.button 
-                                size="lg" 
-                                href="https://calendly.com/md-reazul-haque/30min"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="bg-[#1E88E5] hover:bg-[#1976D2] text-white px-8 py-6 text-base font-semibold whitespace-nowrap"
-                            >
-                                Book a Free Consultation
-                            </x-ui.button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <x-home.cta
+        title="Start Your Bookkeeping Journey With a Free Consultation."
+        description="Whether you are a UK sole trader preparing for Making Tax Digital, a landlord managing rental properties, a US real estate investor or a legal professional, we are here to help."
+        primaryButtonText="Book a Free Consultation"
+        primaryButtonLink="https://calendly.com/md-reazul-haque/30min"
+        :newTab="true"
+    />
 </x-layouts.app>
