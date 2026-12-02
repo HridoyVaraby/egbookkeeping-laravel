@@ -53,6 +53,7 @@
                     <li><a href="{{ route('how-it-works') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">How It Works</a></li>
                     <li><a href="{{ route('pricing') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Pricing</a></li>
                     <li><a href="{{ route('blog.index') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Tools and Tips</a></li>
+                    <li><a href="{{ route('blog.index') }}#free-resources" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Free Resources</a></li>
                     <li><a href="{{ route('contact') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">Contact Us</a></li>
                     <li>
                         <a 

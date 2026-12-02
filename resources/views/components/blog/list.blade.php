@@ -24,11 +24,13 @@
                                 width="800"
                                 height="450"
                             >
-                            <div class="absolute top-4 left-4">
-                                <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-eg-accent shadow-sm">
-                                    {{ $post->category->name }}
-                                </span>
-                            </div>
+                            @if($post->category?->name)
+                                <div class="absolute top-4 left-4">
+                                    <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-eg-accent shadow-sm">
+                                        {{ $post->category->name }}
+                                    </span>
+                                </div>
+                            @endif
                         </div>
                         
                         <div class="p-6 flex-grow flex flex-col">

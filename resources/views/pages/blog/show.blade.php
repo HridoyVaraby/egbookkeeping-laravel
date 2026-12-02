@@ -9,7 +9,7 @@
         'author' => $post->author?->name ?? 'EGBookkeeping',
         'section' => $post->category?->name,
     ]"
-    :keywords="$post->meta_keywords ?: 'bookkeeping, small business, ' . $post->category->name"
+    :keywords="$post->meta_keywords ?: 'bookkeeping, small business' . ($post->category?->name ? ', ' . $post->category->name : '')"
 >
     {{-- BlogPosting JSON-LD Structured Data --}}
     @push('scripts')
@@ -19,12 +19,12 @@
     <x-ui.page-hero
         :title="$post->title"
         :description="$post->excerpt"
-        :breadcrumbs="[
+        :breadcrumbs="array_values(array_filter([
             ['label' => 'Home', 'path' => '/'],
             ['label' => 'Blog', 'path' => route('blog.index')],
-            ['label' => $post->category->name, 'path' => '#'],
-            ['label' => 'Post Details', 'path' => '#']
-        ]"
+            $post->category?->name ? ['label' => $post->category->name, 'path' => '#'] : null,
+            ['label' => 'Post Details', 'path' => '#'],
+        ]))"
     />
 
     <article class="py-24 bg-white">
@@ -62,20 +62,67 @@
                         <p class="text-xs">Published</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-10 h-10 rounded-full bg-eg-accent/10 flex items-center justify-center text-eg-accent">
-                        <i data-lucide="tag" class="w-5 h-5"></i>
+                @if($post->category?->name)
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-full bg-eg-accent/10 flex items-center justify-center text-eg-accent">
+                            <i data-lucide="tag" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="inline-flex items-center rounded-full bg-[#FFF4E4] px-3 py-0.5 text-xs font-semibold text-eg-accent">
+                                {{ $post->category->name }}
+                            </span>
+                            <p class="text-xs mt-0.5">Category</p>
+                        </div>
                     </div>
-                    <div>
-                        <p class="font-semibold text-eg-off-black">{{ $post->category->name }}</p>
-                        <p class="text-xs">Category</p>
-                    </div>
-                </div>
+                @endif
             </div>
 
             {{-- Content --}}
             <div class="prose prose-lg max-w-none prose-headings:text-eg-off-black prose-headings:font-bold prose-p:text-eg-body prose-a:text-eg-accent prose-strong:text-eg-off-black prose-img:rounded-2xl">
                 {!! \Mews\Purifier\Facades\Purifier::clean($post->body) !!}
+            </div>
+
+            {{-- Author Bio & Disclaimer (STEP 9.4) --}}
+            <x-blog.author-bio />
+
+            {{-- Related Services Strip --}}
+            @php
+                $catLower = strtolower((string) ($post->category?->name ?? ''));
+                if (str_contains($catLower, 'legal') || str_contains($catLower, 'law')) {
+                    $relatedServices = [
+                        ['label' => 'US Law Firm Bookkeeping Services', 'url' => route('services.law-firm')],
+                        ['label' => 'US Real Estate Bookkeeping Services', 'url' => route('services.real-estate')],
+                        ['label' => 'Making Tax Digital Support', 'url' => route('services.mtd-support')],
+                    ];
+                } elseif (str_contains($catLower, 'real estate') || str_contains($catLower, 'property') || str_contains($catLower, 'landlord')) {
+                    $relatedServices = [
+                        ['label' => 'UK Landlord Bookkeeping Services', 'url' => route('services.landlord-uk')],
+                        ['label' => 'US Real Estate Bookkeeping Services', 'url' => route('services.real-estate')],
+                        ['label' => 'Making Tax Digital Support', 'url' => route('services.mtd-support')],
+                    ];
+                } else {
+                    $relatedServices = [
+                        ['label' => 'UK Sole Trader Bookkeeping Services', 'url' => route('services.sole-trader-uk')],
+                        ['label' => 'UK Landlord Bookkeeping Services', 'url' => route('services.landlord-uk')],
+                        ['label' => 'Making Tax Digital Support', 'url' => route('services.mtd-support')],
+                    ];
+                }
+            @endphp
+            <div class="mt-8 rounded-2xl border border-[#E7EEF7] bg-white p-6">
+                <h2 class="text-lg font-bold text-[#1F2937] font-display mb-3">
+                    Related Services
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    @foreach($relatedServices as $serviceLink)
+                        <a
+                            href="{{ $serviceLink['url'] }}"
+                            class="inline-flex items-center gap-1.5 rounded-xl border border-[#E7EEF7] bg-[#F8FBFF] px-4 py-2 text-sm font-semibold text-eg-heading transition-colors hover:border-eg-accent hover:text-eg-accent"
+                        >
+                            {{ $serviceLink['label'] }}
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    @endforeach
+                </div>
             </div>
 
             {{-- Back to Blog --}}
@@ -131,7 +178,9 @@
                                 >
                             </div>
                             <div class="p-6">
-                                <span class="text-xs font-bold text-eg-accent mb-2 block">{{ $related->category->name }}</span>
+                                @if($related->category?->name)
+                                    <span class="text-xs font-bold text-eg-accent mb-2 block">{{ $related->category->name }}</span>
+                                @endif
                                 <h3 class="text-lg font-bold text-eg-off-black group-hover:text-eg-accent transition-colors line-clamp-2">{{ $related->title }}</h3>
                             </div>
                         </a>
