@@ -82,7 +82,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('contact.store') }}" method="POST" class="space-y-6">
+                    <form action="{{ route('contact.store') }}" method="POST" data-track="contact-form" class="space-y-6">
                         @csrf
                         
                         <div>
@@ -291,6 +291,7 @@
                                 href="https://calendly.com/md-reazul-haque/30min"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                data-track="calendly-click"
                                 class="group flex items-center justify-between gap-4 rounded-xl border border-[#E7EEF7] bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-eg-heading/40 hover:shadow-sm"
                             >
                                 <div class="flex items-center gap-3.5">

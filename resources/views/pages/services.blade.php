@@ -80,6 +80,10 @@
                 ],
                 'closing' => 'Our objective is to simplify your bookkeeping, improve financial visibility and help you prepare for applicable Making Tax Digital requirements.',
                 'ctaText' => 'Book a Free MTD Bookkeeping Consultation',
+                'landingLinks' => [
+                    ['label' => 'Explore Making Tax Digital Bookkeeping Support', 'url' => route('services.mtd-support')],
+                    ['label' => 'Explore UK Sole Trader Bookkeeping Services', 'url' => route('services.sole-trader-uk')],
+                ],
             ],
             [
                 'id' => 'real-estate-bookkeeping',
@@ -107,6 +111,10 @@
                 ],
                 'closing' => 'For UK landlords, we also provide MTD bookkeeping preparation support. For US rental property owners, we help organise financial records for Schedule E preparation where applicable.',
                 'ctaText' => 'Request a Real Estate Bookkeeping Consultation',
+                'landingLinks' => [
+                    ['label' => 'Explore UK Landlord Bookkeeping Services', 'url' => route('services.landlord-uk')],
+                    ['label' => 'Explore US Real Estate Bookkeeping Services', 'url' => route('services.real-estate')],
+                ],
             ],
             [
                 'id' => 'legal-bookkeeping',
@@ -134,6 +142,9 @@
                 ],
                 'closing' => 'Our approach supports accurate bookkeeping and transparent financial records in accordance with the agreed scope of services and applicable state-specific requirements.',
                 'ctaText' => 'Book a Free Law Firm Bookkeeping Consultation',
+                'landingLinks' => [
+                    ['label' => 'Explore US Law Firm Bookkeeping Services', 'url' => route('services.law-firm')],
+                ],
             ],
             [
                 'id' => 'outsourced-accounting',
@@ -248,16 +259,27 @@
                                 {{ $service['closing'] }}
                             </p>
 
-                            <div>
+                            <div class="flex flex-col items-start gap-3">
                                 <x-ui.button
                                     href="{{ $calendlyUrl }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    data-track="calendly-click"
                                     size="lg"
                                     class="bg-eg-button hover:bg-eg-primary text-white font-semibold whitespace-normal text-center h-auto py-3 px-6"
                                 >
                                     {{ $service['ctaText'] }}
                                 </x-ui.button>
+                                @if(!empty($service['landingLinks']))
+                                    <div class="flex flex-wrap gap-x-5 gap-y-1 pt-1">
+                                        @foreach($service['landingLinks'] as $link)
+                                            <a href="{{ $link['url'] }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-eg-heading hover:text-eg-accent transition-colors">
+                                                {{ $link['label'] }}
+                                                <span aria-hidden="true">→</span>
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </article>

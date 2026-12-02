@@ -38,10 +38,10 @@
             <div class="animate-on-scroll delay-200">
                 <h3 class="mb-6 text-lg font-bold text-white">Who We Serve</h3>
                 <ul class="space-y-3">
-                    <li><a href="{{ route('industries') }}#sole-traders" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">UK Sole Traders</a></li>
-                    <li><a href="{{ route('industries') }}#landlords" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">UK Landlords &amp; Property Investors</a></li>
-                    <li><a href="{{ route('industries') }}#real-estate" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">US Real Estate Investors</a></li>
-                    <li><a href="{{ route('industries') }}#law-firms" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">US Law Firms &amp; Solo Practitioners</a></li>
+                    <li><a href="{{ route('services.sole-trader-uk') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">UK Sole Traders</a></li>
+                    <li><a href="{{ route('services.landlord-uk') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">UK Landlords &amp; Property Investors</a></li>
+                    <li><a href="{{ route('services.real-estate') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">US Real Estate Investors</a></li>
+                    <li><a href="{{ route('services.law-firm') }}" class="inline-block text-sm text-slate-300 transition-all duration-300 hover:translate-x-1 hover:text-white">US Law Firms &amp; Solo Practitioners</a></li>
                 </ul>
             </div>
 

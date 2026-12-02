@@ -35,6 +35,8 @@
                 ],
                 'closing' => 'Focus on your business while we help keep your financial records organised.',
                 'ctaText' => 'Book a Free Sole Trader Bookkeeping Consultation',
+                'landingUrl' => route('services.sole-trader-uk'),
+                'landingLabel' => 'Explore UK Sole Trader Bookkeeping Services',
             ],
             [
                 'id' => 'landlords',
@@ -60,6 +62,8 @@
                 ],
                 'closing' => 'Understand the financial performance of your rental properties through accurate and organised bookkeeping.',
                 'ctaText' => 'Book a Free Landlord Bookkeeping Consultation',
+                'landingUrl' => route('services.landlord-uk'),
+                'landingLabel' => 'Explore UK Landlord Bookkeeping Services',
             ],
             [
                 'id' => 'real-estate',
@@ -86,6 +90,8 @@
                 ],
                 'closing' => 'Gain better financial visibility across your real estate investments and maintain organised records for your CPA.',
                 'ctaText' => 'Book a Free Real Estate Bookkeeping Consultation',
+                'landingUrl' => route('services.real-estate'),
+                'landingLabel' => 'Explore US Real Estate Bookkeeping Services',
             ],
             [
                 'id' => 'law-firms',
@@ -112,6 +118,8 @@
                 ],
                 'closing' => 'Our objective is to help legal professionals maintain accurate, transparent and well-organised financial records.',
                 'ctaText' => 'Book a Free Law Firm Bookkeeping Consultation',
+                'landingUrl' => route('services.law-firm'),
+                'landingLabel' => 'Explore US Law Firm Bookkeeping Services',
             ],
         ];
     @endphp
@@ -184,16 +192,21 @@
                                 {{ $industry['closing'] }}
                             </p>
 
-                            <div>
+                            <div class="flex flex-col items-start gap-3">
                                 <x-ui.button
                                     href="{{ $calendlyUrl }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    data-track="calendly-click"
                                     size="lg"
                                     class="bg-eg-button hover:bg-eg-primary text-white font-semibold whitespace-normal text-center h-auto py-3 px-6"
                                 >
                                     {{ $industry['ctaText'] }}
                                 </x-ui.button>
+                                <a href="{{ $industry['landingUrl'] }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-eg-heading hover:text-eg-accent transition-colors pt-1">
+                                    {{ $industry['landingLabel'] }}
+                                    <span aria-hidden="true">→</span>
+                                </a>
                             </div>
                         </div>
                     </article>

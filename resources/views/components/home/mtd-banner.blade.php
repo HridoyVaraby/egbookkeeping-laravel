@@ -20,7 +20,9 @@
                         Our services include digital record keeping, income and expense tracking, bank reconciliations, QuickBooks and Xero bookkeeping, and quarterly reporting preparation.
                     </p>
                     <p class="text-[#1F2937] text-base font-semibold pt-1">
-                        Get Your Books Ready for Making Tax Digital.
+                        <a href="{{ route('services.mtd-support') }}" class="text-eg-heading hover:text-[#FF6B35] underline underline-offset-4 transition-colors">
+                            Get Your Books Ready for Making Tax Digital.
+                        </a>
                     </p>
                 </div>
 
@@ -31,10 +33,17 @@
                         href="https://calendly.com/md-reazul-haque/30min"
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-track="calendly-click"
                         class="bg-[#1E88E5] hover:bg-[#1976D2] text-white px-8 py-4 h-auto text-base font-semibold whitespace-normal text-center"
                     >
                         Book a Free MTD Consultation
                     </x-ui.button>
+                    <a
+                        href="{{ route('services.mtd-support') }}"
+                        class="text-sm font-semibold text-eg-heading hover:text-[#FF6B35] underline underline-offset-4 transition-colors"
+                    >
+                        Explore Making Tax Digital Bookkeeping Support →
+                    </a>
                     <a
                         href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax"
                         target="_blank"

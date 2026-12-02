@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(prepend: [
+            \App\Http\Middleware\RedirectWwwToApex::class,
+        ]);
         $middleware->web(append: [
             \Spatie\ResponseCache\Middlewares\CacheResponse::class,
             \App\Http\Middleware\SetSecurityHeaders::class,

@@ -14,21 +14,29 @@
                 'title' => 'Sole Trader Bookkeeping',
                 'description' => 'Income and expense tracking, digital records and routine reconciliations.',
                 'price' => '£49',
+                'landingUrl' => route('services.sole-trader-uk'),
+                'landingLabel' => 'Explore UK Sole Trader Bookkeeping',
             ],
             [
                 'title' => 'Landlord Bookkeeping',
                 'description' => 'Rental income, property expenses and property bookkeeping.',
                 'price' => '£59',
+                'landingUrl' => route('services.landlord-uk'),
+                'landingLabel' => 'Explore UK Landlord Bookkeeping',
             ],
             [
                 'title' => 'MTD Bookkeeping Package',
                 'description' => 'Digital bookkeeping and quarterly MTD reporting preparation.',
                 'price' => '£89',
+                'landingUrl' => route('services.mtd-support'),
+                'landingLabel' => 'Explore MTD Bookkeeping Support',
             ],
             [
                 'title' => 'Multi-Property Portfolio Bookkeeping',
                 'description' => 'Property-level reporting and more complex rental portfolios.',
                 'price' => '£149',
+                'landingUrl' => route('services.landlord-uk'),
+                'landingLabel' => 'Explore UK Landlord Bookkeeping',
             ],
         ];
 
@@ -72,6 +80,8 @@
                 ],
                 'customPricing' => 'Custom Pricing - Available upon request',
                 'buttonText' => 'Book Now',
+                'landingUrl' => route('services.real-estate'),
+                'landingLabel' => 'Explore US Real Estate Bookkeeping',
             ],
             [
                 'id' => 'legal',
@@ -84,6 +94,8 @@
                 ],
                 'customPricing' => 'Custom Pricing - Available upon request',
                 'buttonText' => 'Book Now',
+                'landingUrl' => route('services.law-firm'),
+                'landingLabel' => 'Explore US Law Firm Bookkeeping',
             ],
             [
                 'id' => 'payroll',
@@ -175,6 +187,11 @@
                                 >
                                     Book Now
                                 </x-ui.button>
+                                @if(!empty($pkg['landingUrl']))
+                                    <a href="{{ $pkg['landingUrl'] }}" class="block text-center text-sm font-semibold text-eg-heading hover:text-eg-accent transition-colors">
+                                        {{ $pkg['landingLabel'] }} →
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -278,6 +295,11 @@
                                 >
                                     {{ $category['buttonText'] }}
                                 </x-ui.button>
+                                @if(!empty($category['landingUrl']))
+                                    <a href="{{ $category['landingUrl'] }}" class="block text-center text-sm font-semibold text-eg-heading hover:text-eg-accent transition-colors">
+                                        {{ $category['landingLabel'] }} →
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </div>

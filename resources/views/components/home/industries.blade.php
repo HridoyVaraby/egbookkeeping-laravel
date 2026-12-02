@@ -27,7 +27,7 @@
                         'title' => '🇬🇧 UK Sole Traders',
                         'description' => 'Reliable monthly bookkeeping, digital record keeping, income and expense tracking, bank reconciliations and Making Tax Digital preparation support.',
                         'linkText' => 'Explore Sole Trader Bookkeeping',
-                        'link' => url('/industries'),
+                        'link' => route('services.sole-trader-uk'),
                     ],
                     [
                         'image' => asset('images/about-hero.jpg'),
@@ -35,7 +35,7 @@
                         'title' => '🇬🇧 UK Landlords & Property Investors',
                         'description' => 'Rental income tracking, property expense categorisation, property financial reporting, reconciliations, cash flow monitoring and MTD bookkeeping support.',
                         'linkText' => 'Explore Landlord Bookkeeping',
-                        'link' => url('/industries'),
+                        'link' => route('services.landlord-uk'),
                     ],
                     [
                         'image' => asset('images/service-icons/Real-Estate.png'),
@@ -43,7 +43,7 @@
                         'title' => '🇺🇸 US Real Estate Investors',
                         'description' => 'Property-specific bookkeeping, rental income and expense tracking, mortgage and escrow reconciliations, financial reporting and Schedule E preparation support.',
                         'linkText' => 'Explore Real Estate Bookkeeping',
-                        'link' => url('/industries'),
+                        'link' => route('services.real-estate'),
                     ],
                     [
                         'image' => asset('images/service-icons/Legal.png'),
@@ -51,7 +51,7 @@
                         'title' => '🇺🇸 US Law Firms & Solo Practitioners',
                         'description' => 'Specialised legal bookkeeping, IOLTA and trust account reconciliation support, client retainer tracking, operating account management and monthly financial reporting.',
                         'linkText' => 'Explore Law Firm Bookkeeping',
-                        'link' => url('/industries'),
+                        'link' => route('services.law-firm'),
                     ],
                 ];
             @endphp
@@ -86,7 +86,7 @@
         </div>
 
         <p class="text-center text-[16px] leading-[26px] font-sans text-[#4B5563] max-w-3xl mx-auto mt-10">
-            We also provide professional bookkeeping and outsourced accounting services for small businesses, startups and growing enterprises across various industries.
+            We also provide professional bookkeeping and outsourced accounting services for small businesses, startups and growing enterprises <a href="{{ route('industries') }}" class="font-semibold text-eg-heading hover:text-eg-accent hover:underline">across various industries</a>.
         </p>
     </div>
 </section>

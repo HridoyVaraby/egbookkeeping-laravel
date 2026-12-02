@@ -37,6 +37,7 @@
                 href="https://calendly.com/md-reazul-haque/30min" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                data-track="calendly-click"
                 class="bg-eg-button hover:bg-eg-primary text-white font-semibold px-6 py-2 rounded-md transition-colors"
             >
                 Book A Call
@@ -80,6 +81,7 @@
                     href="https://calendly.com/md-reazul-haque/30min" 
                     target="_blank" 
                     rel="noopener noreferrer"
+                    data-track="calendly-click"
                     class="bg-eg-button hover:bg-eg-primary text-white font-semibold px-6 py-2 rounded-md transition-colors w-full"
                 >
                     Book A Call

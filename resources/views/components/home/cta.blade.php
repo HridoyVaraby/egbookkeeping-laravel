@@ -36,6 +36,7 @@
                         href="{{ $primaryButtonLink }}"
                         :target="$newTab ? '_blank' : null"
                         :rel="$newTab ? 'noopener noreferrer' : null"
+                        :data-track="str_contains((string) $primaryButtonLink, 'calendly.com') ? 'calendly-click' : null"
                         class="bg-[#1E88E5] hover:bg-[#1976D2] text-white px-8 py-4 h-auto text-base font-semibold whitespace-normal text-center"
                     >
                         {{ $primaryButtonText }}
