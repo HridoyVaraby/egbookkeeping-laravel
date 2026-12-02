@@ -10,7 +10,10 @@ class RedirectWwwToApex
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (app()->environment('local') || ! filter_var(env('FORCE_APEX_REDIRECT', true), FILTER_VALIDATE_BOOLEAN)) {
+        // No APP_ENV check here: production .env historically runs APP_ENV=local,
+        // so environment() cannot distinguish hosts. Only hosts starting with
+        // "www." are redirected — localhost/127.0.0.1/IP hosts never match.
+        if (! filter_var(config('app.force_apex_redirect', env('FORCE_APEX_REDIRECT', true)), FILTER_VALIDATE_BOOLEAN)) {
             return $next($request);
         }
 
