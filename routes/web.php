@@ -87,5 +87,5 @@ Route::get('/sitemap.xml', function () {
     return response()->file($path, [
         'Content-Type' => 'application/xml',
     ]);
-})->name('sitemap');
+})->middleware('throttle:10,1')->name('sitemap');
 

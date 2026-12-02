@@ -33,7 +33,15 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        // Require strict authorization logic, allowing production environments to be authenticated.
-        return true;
+        $allowed = array_filter(array_map(
+            static fn (string $email): string => strtolower(trim($email)),
+            explode(',', (string) config('auth.admin_allowed_emails', env('ADMIN_ALLOWED_EMAILS', '')))
+        ));
+
+        if ($allowed !== []) {
+            return in_array(strtolower((string) $this->email), $allowed, true);
+        }
+
+        return filled($this->email);
     }
 }

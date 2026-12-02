@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'proxies' => '*',
+    'proxies' => env('TRUSTED_PROXIES') ? array_map('trim', explode(',', (string) env('TRUSTED_PROXIES'))) : null,
     'headers' => \Illuminate\Http\Request::HEADER_X_FORWARDED_FOR |
                  \Illuminate\Http\Request::HEADER_X_FORWARDED_HOST |
                  \Illuminate\Http\Request::HEADER_X_FORWARDED_PORT |

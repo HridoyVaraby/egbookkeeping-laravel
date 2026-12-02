@@ -16,14 +16,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create Admin User
-        User::updateOrCreate(
-            ['email' => 'admin@egbookkeeping.com'],
-            [
-                'name' => 'Admin User',
-                'password' => bcrypt('password'),
-            ]
-        );
+        // Create Admin User (only using explicit env password or non-production fallback)
+        $adminPassword = env('ADMIN_SEED_PASSWORD');
+        if (empty($adminPassword) && app()->environment('local', 'testing')) {
+            $adminPassword = \Illuminate\Support\Str::random(24);
+        }
+
+        if (!empty($adminPassword)) {
+            User::updateOrCreate(
+                ['email' => env('ADMIN_SEED_EMAIL', 'admin@egbookkeeping.com')],
+                [
+                    'name' => 'Admin User',
+                    'password' => bcrypt($adminPassword),
+                ]
+            );
+        }
 
         // Define Categories
         $categories = [
